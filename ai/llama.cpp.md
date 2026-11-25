@@ -57,3 +57,9 @@ If you want to serve a specified model:
 ```console
 $ llama serve -m ./Cydonia-24B-v4zg-Q4_K_M.gguf -ngl 99 -c 16384 -fa on
 ```
+
+More pratical `serve` command with KV cache quantization:
+
+```console
+$ llama serve --models-max 1 -fa on -ctk q8_0 -ctv q8_0 --cache-reuse 256
+```
