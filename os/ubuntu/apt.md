@@ -43,6 +43,18 @@ Find the package which contains a file:
 $ dpkg -S $(which file)
 ```
 
+Find reverse depends:
+
+```console
+$ apt rdepends lua5.1
+```
+
+Only see installed packages:
+
+```console
+$ apt rdepends lua5.1 --installed
+```
+
 Easter egg:
 
 ```console

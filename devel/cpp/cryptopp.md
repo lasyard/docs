@@ -24,7 +24,7 @@ $ cd ~/workspace/devel/cryptopp890-x86_64-darwin-release
 
 ```console
 $ make -j all
-$ make install PREFIX=~
+$ make install PREFIX=~/.local
 ```
 
 Do this to fix dylib id if you do not want to install:
@@ -37,7 +37,7 @@ $ install_name_tool -id $(pwd)/libcryptopp.dylib libcryptopp.dylib
 > To uninstall:
 >
 > ```console
-> $ make uninstall PREFIX=~
+> $ make uninstall PREFIX=~/.local
 > ```
 
 ::::

@@ -14,7 +14,7 @@ $ pip install -U huggingface_hub
 $ hf download hf://TheDrummer/Cydonia-24B-v4.3-GGUF/Cydonia-24B-v4zg-Q4_K_M.gguf
 ...
 ✓ Downloaded
-  path: /Users/jyg/.cache/huggingface/hub/models--TheDrummer--Cydonia-24B-v4.3-GGUF/snapshots/5f34e78ac0b8b61671a683b2e094e6f3fe6ae037/Cydonia-24B-v4zg-Q4_K_M.gguf
+  path: /Users/xxxx/.cache/huggingface/hub/models--TheDrummer--Cydonia-24B-v4.3-GGUF/snapshots/5f34e78ac0b8b61671a683b2e094e6f3fe6ae037/Cydonia-24B-v4zg-Q4_K_M.gguf
 ```
 
 You can download a model to a specified dir by `--local-dir /path/to/dir`. Note there will be a `.cache` dir generated in it.

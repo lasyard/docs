@@ -106,6 +106,6 @@ Set `PUPPETEER_SKIP_DOWNLOAD=true` to skip downloading Chromium for we can use t
 Put the file to `~/.config/puppeteer-config.json`. Set `mmdc` command in `conf.py`:
 
 ```py
-mermaid_cmd = "/Users/jyg/.nvm/versions/node/v24.18.0/bin/mmdc"
-mermaid_params = ["-p", "/Users/jyg/puppeteer-config.json"]
+mermaid_cmd = "/Users/xxxx/.nvm/versions/node/v24.18.0/bin/mmdc"
+mermaid_params = ["-p", "/Users/xxxx/puppeteer-config.json"]
 ```
