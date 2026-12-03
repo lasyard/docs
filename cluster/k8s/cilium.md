@@ -118,6 +118,22 @@ deployment.apps/cilium-operator   1/1     1            1           7m53s
 deployment.apps/coredns           2/2     2            2           62d
 ```
 
+Installed CRDs:
+
+```console
+$ kubectl get crds | grep cilium
+ciliumcidrgroups.cilium.io                   2026-11-11T08:02:32Z
+ciliumclusterwidenetworkpolicies.cilium.io   2026-11-11T08:02:31Z
+ciliumendpoints.cilium.io                    2026-11-11T08:02:27Z
+ciliumidentities.cilium.io                   2026-11-11T08:02:25Z
+ciliuml2announcementpolicies.cilium.io       2026-11-11T08:02:34Z
+ciliumloadbalancerippools.cilium.io          2026-11-11T08:02:33Z
+ciliumnetworkpolicies.cilium.io              2026-11-11T08:02:30Z
+ciliumnodeconfigs.cilium.io                  2026-11-11T08:02:35Z
+ciliumnodes.cilium.io                        2026-11-11T08:02:28Z
+ciliumpodippools.cilium.io                   2026-11-11T08:02:26Z
+```
+
 ## Hubble
 
 ### Enable Hubble
@@ -297,4 +313,38 @@ $ cilium install 1.20.4 \
   --set ipam.mode=cluster-pool \
   --set ipam.operator.clusterPoolIPv4PodCIDRList='{192.168.0.0/16}' \
   --set ipam.operator.clusterPoolIPv4MaskSize=24
+```
+
+## Uninstall Cilium
+
+For helm installed Cilium:
+
+```console
+$ helm uninstall cilium -n kube-system
+release "cilium" uninstalled
+```
+
+Delete all cilium installed CRDs:
+
+```console
+$ kubectl get crd -o name | grep cilium | xargs kubectl delete
+customresourcedefinition.apiextensions.k8s.io "ciliumcidrgroups.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumclusterwidenetworkpolicies.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumendpoints.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumidentities.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliuml2announcementpolicies.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumloadbalancerippools.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumnetworkpolicies.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumnodeconfigs.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumnodes.cilium.io" deleted
+customresourcedefinition.apiextensions.k8s.io "ciliumpodippools.cilium.io" deleted
+```
+
+Restart each node to clear the net links, eBPF and iptables.
+
+Delete Cilium created files on each node:
+
+```console
+$ sudo rm -f /etc/cni/net.d/05-cilium.conflist
+$ sudo rm -rf /var/run/cilium/
 ```

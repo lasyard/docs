@@ -4,6 +4,13 @@
 
 ## Install
 
+If the {{k8s}} is depoyed without `kube-proxy`, install it first:
+
+```console
+$ kubeadm init phase addon kube-proxy --kubeconfig ~/.kube/config --apiserver-advertise-address 10.225.4.51 --pod-network-cidr 192.168.0.0/16
+[addons] Applied essential addon: kube-proxy
+```
+
 Download the Tigera operator definitions:
 
 ```console
@@ -57,6 +64,42 @@ calico-typha-7cf7ffb6b-bd46j               1/1     Running   0          55m
 csi-node-driver-5kxdw                      2/2     Running   0          55m
 csi-node-driver-kt585                      2/2     Running   0          55m
 csi-node-driver-ljr6d                      2/2     Running   0          55m
+```
+
+Check tigera status:
+
+```console
+$ kubectl get tigerastatus
+NAME        AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+apiserver   True        False         False      70m     All objects available
+calico      True        False         False      70m     All objects available
+goldmane    True        False         False      69m     All objects available
+ippools     True        False         False      94m     All objects available
+tiers       True        False         False      70m     All objects available
+whisker     True        False         False      69m     All objects available
+```
+
+## Use nftables mode
+
+Set `kube-proxy` to nftables mode first:
+
+```console
+$ kubectl -n kube-system edit cm kube-proxy
+configmap/kube-proxy edited
+```
+
+Set `mode` to `"nftables"` in `data.config\.conf`. Then restart `kube-proxy`:
+
+```console
+$ kubectl -n kube-system rollout restart ds/kube-proxy
+daemonset.apps/kube-proxy restarted
+```
+
+Switch Calico to nftables:
+
+```console
+$ kubectl patch installation default --type=merge -p '{"spec": {"calicoNetwork": {"linuxDataplane": "Nftables"}}}'
+installation.operator.tigera.io/default patched
 ```
 
 ## Uninstall
