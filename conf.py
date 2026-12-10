@@ -26,6 +26,8 @@ myst_substitutions |= {
 
 exclude_patterns += ['AGENTS.md']
 
+forbidden_words += ['jyg', 'zetyun', 'datacanvas']
+
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 

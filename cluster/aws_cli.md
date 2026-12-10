@@ -16,5 +16,5 @@ Downloading AWS CLI installer from https://awscli.amazonaws.com/AWSCLIV2-2.43.1.
 installer: Installing at base path /Users/xxxx
 installer: The install was successful.
 AWS CLI 2.43.1 installed to /Users/xxxx/.local/share/aws-cli
-Ensure /Users/jyg/.local/bin is on your PATH. When multiple installs exist, PATH order determines which 'aws' runs.
+Ensure /Users/xxxx/.local/bin is on your PATH. When multiple installs exist, PATH order determines which 'aws' runs.
 ```

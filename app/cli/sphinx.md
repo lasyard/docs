@@ -36,8 +36,7 @@ $ sphinx-quickstart
 
 Edit file `conf.py`:
 
-:::{literalinclude} /conf.py
-:diff: /conf.py.orig
+:::{literalinclude} /conf.py.orig
 :::
 
 Build html:

@@ -1,0 +1,14 @@
+apiVersion: projectcalico.org/v3
+kind: NetworkPolicy
+metadata:
+  name: "rule1"
+spec:
+  selector: class == 'deathstar' && org == 'empire'
+  ingress:
+    - action: Allow
+      protocol: TCP
+      source:
+        selector: org == 'empire'
+      destination:
+        ports:
+          - "80"
