@@ -68,6 +68,16 @@ $ apt moo
 ..."Have you mooed today?"...
 ```
 
+## apt-mark
+
+```console
+$ apt-mark showauto
+```
+
+```console
+$ apt-mark showmanual
+```
+
 ## Popular packages
 
 ### Networking
