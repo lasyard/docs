@@ -28,3 +28,9 @@ Import an image from a tar ball (for use in {{k8s}}):
 ```console
 $ sudo ctr -n k8s.io image import busybox.tar
 ```
+
+Show the content currently imported:
+
+```console
+$ watch 'ctr -n k8s.io content active'
+```

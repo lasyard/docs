@@ -33,6 +33,13 @@ Use `node` installed in system:
 $ nvm use system
 ```
 
+It only changes the current shell session. To make it stick, set a default:
+
+```console
+$ nvm alias default node
+default -> node (-> v26.14.0)
+```
+
 List available version:
 
 ```console

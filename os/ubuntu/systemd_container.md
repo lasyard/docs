@@ -56,3 +56,9 @@ $ sudo machinectl copy-to kube1 /home/ubuntu/images/registry.k8s.io/kube-proxy-v
 ```
 
 The 2nd path is the target path, can be omitted.
+
+Terminate the machine:
+
+```console
+$ sudo machinectl terminate kube1
+```
