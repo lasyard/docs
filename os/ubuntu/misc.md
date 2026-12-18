@@ -113,7 +113,18 @@ Chain OUTPUT (policy ACCEPT)
 target     prot opt source               destination 
 ```
 
-## List port listening
+## List listening port
+
+List all tcp listening port:
+
+```console
+$ sudo ss -tlnp
+State  Recv-Q  Send-Q   Local Address:Port    Peer Address:Port Process                                                                       
+LISTEN 0       128            0.0.0.0:22           0.0.0.0:*     users:(("sshd",pid=820,fd=3))                                                
+LISTEN 0       128               [::]:22              [::]:*     users:(("sshd",pid=820,fd=4))                                                
+```
+
+List the process listening on a specified port:
 
 ```console
 $ sudo lsof -i :3306

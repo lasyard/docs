@@ -147,3 +147,105 @@ $ sudo rm -rf /var/lib/calico /var/run/calico /var/log/calico
 ```
 
 Restart the host to clear the iptable rules.
+
+## calicoctl
+
+Install it:
+
+:::::{tab-set}
+::::{tab-item} macOS
+:sync: macos
+
+```console
+$ curl -LO https://github.com/projectcalico/calico/releases/download/v3.33.1/calicoctl-darwin-arm64
+$ sudo install calicoctl-darwin-arm64 /usr/local/bin/calicoctl
+```
+
+::::
+::::{tab-item} Ubuntu
+:sync: ubuntu
+
+```console
+$ curl -LO https://github.com/projectcalico/calico/releases/download/v3.33.1/calicoctl-linux-amd64
+$ sudo install calicoctl-linux-amd64 /usr/local/bin/calicoctl
+```
+
+::::
+:::::
+
+See versions:
+
+```console
+$ calicoctl version
+Client Version:    v3.33.1
+Git commit:        d95e175f6be5a0e8ed29645ac8faedf08bd800e7
+Cluster Version:   v3.33.1
+Cluster Type:      typha,kdd,k8s,operator,bgp,kubeadm
+```
+
+Show nodes:
+
+```console
+$ calicoctl get node -o wide
+NAME   ASN       IPV4             IPV6   
+las0   (64512)   10.225.4.51/24          
+las1   (64512)   10.225.4.52/24
+```
+
+The following command must be run on the node:
+
+```console
+$ sudo calicoctl node status
+Calico process is running.
+
+IPv4 BGP status
++--------------+-------------------+-------+----------+-------------+
+| PEER ADDRESS | PEER TYPE         | STATE | SINCE    | INFO        |
++--------------+-------------------+-------+----------+-------------+
+| 10.225.4.52  | node-to-node mesh | up    | 06:17:44 | Established |
++--------------+-------------------+-------+----------+-------------+
+
+IPv6 BGP status
+No IPv6 peers found.
+```
+
+```console
+$ calicoctl get ippool -o wide
+NAME                  CIDR             NAT    IPIPMODE      VXLANMODE   DISABLED   DISABLEBGPEXPORT   SELECTOR   ASSIGNMENTMODE   
+default-ipv4-ippool   192.168.0.0/16   true   CrossSubnet   Never       false      false              all()      Automatic
+```
+
+## Trouble shooting
+
+### Calico choose the wrong ip for a node
+
+Check node ip Calico chosen:
+
+```console
+$ kubectl get node las0 -ojsonpath='{.metadata.annotations.projectcalico\.org/IPv4Address}'
+```
+
+For tigera operator installed Calico, check the address auto detection setting:
+
+```console
+$ kubectl get installation default -o jsonpath='{.spec.calicoNetwork.nodeAddressAutodetectionV4}'
+{"firstFound":true}
+```
+
+Modify it:
+
+```console
+$ kubectl patch installation default --type=merge -p '{ "spec": {"calicoNetwork": {"nodeAddressAutodetectionV4": {"firstFound": null, "skipInterface": "tunl.*,cali.*,vxlan.*,docker.*,unbounded.*,wg.*"}}} }'
+installation.operator.tigera.io/default patched
+```
+
+Which skips most of the virtual interfaces. Other settings can be `interface`, `canReach` ...
+
+After the modification, remove the annotation for each node and restart the daemonset `calico-node`:
+
+```console
+$ kubectl annotate node las0 projectcalico.org/IPv4Address-
+node/las0 annotated
+$ kubectl rollout restart ds/calico-node -n calico-system                                  
+daemonset.apps/calico-node restarted
+```
